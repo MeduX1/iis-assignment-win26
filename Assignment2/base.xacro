@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="robot_base" params="name base_radius base_height">
+    <link name="${name}">
+      <visual>
+        <geometry>
+          <cylinder radius="${base_radius}" length="${base_height}"/>
+        </geometry>
+        <!-- Origin shifted up by half height so the base sits flush on the floor (Z=0) -->
+        <origin xyz="0 0 ${base_height/2}" rpy="0 0 0"/>
+        <material name="blue">
+          <color rgba="0.1 0.2 0.6 1"/>
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <cylinder radius="${base_radius}" length="${base_height}"/>
+        </geometry>
+        <origin xyz="0 0 ${base_height/2}" rpy="0 0 0"/>
+      </collision>
+    </link>
+  </xacro:macro>
+</robot>

@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="robot_arm" params="parent *origin link1_length link2_length">
+    
+    <!-- Joint 1: Shoulder Pitch -->
+    <joint name="shoulder_joint" type="revolute">
+      <xacro:insert_block name="origin"/>
+      <parent link="${parent}"/>
+      <child link="arm_link1"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="-1.57" upper="1.57" effort="100" velocity="1.0"/>
+    </joint>
+
+    <!-- Link 1: Upper Arm -->
+    <link name="arm_link1">
+      <visual>
+        <geometry>
+          <cylinder radius="0.05" length="${link1_length}"/>
+        </geometry>
+        <origin xyz="0 0 ${link1_length/2}" rpy="0 0 0"/>
+        <material name="gray">
+          <color rgba="0.6 0.6 0.6 1"/>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Joint 2: Elbow Pitch -->
+    <joint name="elbow_joint" type="revolute">
+      <parent link="arm_link1"/>
+      <child link="arm_link2"/>
+      <origin xyz="0 0 ${link1_length}" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="-2.5" upper="2.5" effort="100" velocity="1.0"/>
+    </joint>
+
+    <!-- Link 2: Forearm -->
+    <link name="arm_link2">
+      <visual>
+        <geometry>
+          <cylinder radius="0.04" length="${link2_length}"/>
+        </geometry>
+        <origin xyz="0 0 ${link2_length/2}" rpy="0 0 0"/>
+        <material name="gray"/>
+      </visual>
+    </link>
+    
+    <!-- Virtual Tool Frame to attach the gripper -->
+    <link name="arm_tool_link"/>
+    <joint name="wrist_fixed" type="fixed">
+      <parent link="arm_link2"/>
+      <child link="arm_tool_link"/>
+      <origin xyz="0 0 ${link2_length}" rpy="0 0 0"/>
+    </joint>
+
+  </xacro:macro>
+</robot>

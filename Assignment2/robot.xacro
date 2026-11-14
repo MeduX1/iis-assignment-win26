@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<robot name="domestic_assistant" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  
+  <!-- 1. Include Sub-Modules -->
+  <xacro:include filename="base.xacro"/>
+  <xacro:include filename="arm.xacro"/>
+  <xacro:include filename="gripper.xacro"/>
+
+  <!-- 2. Global Environment & Robot Parameters -->
+  <xacro:property name="base_radius" value="0.25"/>
+  <xacro:property name="base_height" value="0.80"/> 
+  <xacro:property name="link1_length" value="0.40"/>
+  <xacro:property name="link2_length" value="0.30"/>
+  <!-- The milk carton is 0.1m wide, so we make the span 0.14m for clearance -->
+  <xacro:property name="gripper_span" value="0.14"/> 
+
+  <!-- 3. Instantiate World & Base -->
+  <link name="world"/>
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:robot_base name="base_link" 
+                    base_radius="${base_radius}" 
+                    base_height="${base_height}"/>
+
+  <!-- 4. Instantiate Manipulator Arm -->
+  <!-- Mounts at the exact top of the base via the base_height parameter -->
+  <xacro:robot_arm parent="base_link" 
+                   link1_length="${link1_length}" 
+                   link2_length="${link2_length}">
+    <origin xyz="0 0 ${base_height}" rpy="0 0 0"/>
+  </xacro:robot_arm>
+
+  <!-- 5. Instantiate End-Effector -->
+  <xacro:robot_gripper parent="arm_tool_link" 
+                       gripper_span="${gripper_span}">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:robot_gripper>
+
+</robot>

@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="robot_gripper" params="parent *origin gripper_span">
+    
+    <!-- Attach Gripper to Arm -->
+    <joint name="gripper_base_joint" type="fixed">
+      <xacro:insert_block name="origin"/>
+      <parent link="${parent}"/>
+      <child link="gripper_base_link"/>
+    </joint>
+
+    <link name="gripper_base_link">
+      <visual>
+        <geometry>
+          <box size="0.05 ${gripper_span + 0.04} 0.02"/>
+        </geometry>
+        <origin xyz="0 0 0.01" rpy="0 0 0"/>
+        <material name="dark_gray">
+          <color rgba="0.2 0.2 0.2 1"/>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Left Finger (Prismatic) -->
+    <joint name="finger_left_joint" type="prismatic">
+      <parent link="gripper_base_link"/>
+      <child link="finger_left"/>
+      <origin xyz="0 ${gripper_span/2} 0.02" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <limit lower="-${gripper_span/2}" upper="0" effort="50" velocity="0.5"/>
+    </joint>
+    <link name="finger_left">
+      <visual>
+        <geometry>
+          <box size="0.02 0.01 0.12"/>
+        </geometry>
+        <origin xyz="0 0 0.06" rpy="0 0 0"/>
+        <material name="red">
+          <color rgba="0.8 0.1 0.1 1"/>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Right Finger (Prismatic) -->
+    <joint name="finger_right_joint" type="prismatic">
+      <parent link="gripper_base_link"/>
+      <child link="finger_right"/>
+      <origin xyz="0 -${gripper_span/2} 0.02" rpy="0 0 0"/>
+      <axis xyz="0 -1 0"/>
+      <limit lower="-${gripper_span/2}" upper="0" effort="50" velocity="0.5"/>
+    </joint>
+    <link name="finger_right">
+      <visual>
+        <geometry>
+          <box size="0.02 0.01 0.12"/>
+        </geometry>
+        <origin xyz="0 0 0.06" rpy="0 0 0"/>
+        <material name="red"/>
+      </visual>
+    </link>
+
+  </xacro:macro>
+</robot>
